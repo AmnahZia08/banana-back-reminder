@@ -1,0 +1,45 @@
+{
+  "name": "banana-back-reminder",
+  "version": "1.0.0",
+  "description": "A tiny desktop posture reminder with questionable manners.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "keywords": [
+    "desktop",
+    "reminder",
+    "posture",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.bananaback.reminder",
+    "productName": "Banana Back Reminder",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.healthcare-fitness",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  }
+}

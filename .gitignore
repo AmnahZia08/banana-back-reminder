@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.home/
+.npm-cache/
+.electron-cache/
+*.log
+.DS_Store

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banana Back Reminder</title>
+    <script>
+      if (new URLSearchParams(window.location.search).get('reminder') === 'true') {
+        document.documentElement.classList.add('reminder-mode');
+      }
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" data-screen="main">
+      <section class="card main-card">
+        <header class="main-card__header">
+          <div class="banana" aria-hidden="true"></div>
+          <h1 class="eyebrow" id="goblin-heading">Your posture goblin is awake</h1>
+          <p class="message" id="main-message">
+            Reminders are on. Your spine is being watched.
+          </p>
+        </header>
+
+        <div class="settings">
+          <label class="settings-row settings-toggle">
+            <input type="checkbox" id="reminders-enabled" checked />
+            <span>Reminders enabled</span>
+          </label>
+
+          <label class="settings-row settings-interval" for="interval-minutes">
+            <span>Every</span>
+            <input
+              type="number"
+              id="interval-minutes"
+              min="1"
+              max="480"
+              step="1"
+              value="1"
+            />
+            <span>minutes</span>
+          </label>
+        </div>
+
+        <div class="timer" id="timer-panel" aria-live="polite">
+          <span id="countdown">60</span>
+          <small id="countdown-label">seconds until chaos</small>
+        </div>
+
+        <button class="secondary-button" id="reset-button" type="button">
+          Restart timer
+        </button>
+      </section>
+    </main>
+
+    <main class="reminder-float" data-screen="reminder" hidden>
+      <div class="banner">
+        <p id="reminder-text">Straighten your back, you banana-shaped idiot!</p>
+        <button class="banner-dismiss" id="dismiss-button" type="button" aria-label="Dismiss reminder">
+          ×
+        </button>
+      </div>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
